@@ -1,0 +1,7 @@
+USER|Rabbia|2|Beauty and Makeup|3
+DAILY|Gym|Health|5|8|1|3
+WEEKLY|Quran Recitation|Spiritual|3|3|2|3
+SMART|Coding Practice|Study|9|9|1|3|Code for 1 hour
+COUPON|SF-BEAUTY-B20-001|Daraz|Beauty and Makeup|20
+COUPON|SF-BEAUTY-S50-002|Daraz|Beauty and Makeup|50
+COUPON|SF-BEAUTY-B20-003|Daraz|Beauty and Makeup|20
