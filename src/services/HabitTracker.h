@@ -97,9 +97,10 @@ public:
         requireName(name);
         if (type != HabitType::Smart)
             throw std::invalid_argument("Only Smart habits take a reminder.");
-        if (reminder.empty()) throw std::invalid_argument("Reminder text can't be empty.");
-        habits_.push_back(new SmartHabit(name, category, reminder));
+        habits_.push_back(new SmartHabit(name, category, reminder));   // reminder may be empty
         log("Added Smart habit: " + name);
+        if (reminder.empty())
+            return name + " is live! Add its reminder from box 12 (Reminder). Hit 7 days for a +20 bonus.";
         return name + " is live with a reminder! Hit 7 days for a +20 bonus.";
     }
 
