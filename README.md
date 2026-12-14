@@ -1,41 +1,50 @@
 # StreakForge
 
-StreakForge is a gamified habit-tracking application written in C++ featuring both a **Console UI** (`ConsoleUI`) and a **2D raylib GUI** (`GuiApp`). It tracks **Daily**, **Weekly**, and **Smart** habits (such as prayer, gym or coding), awards points and streak badges (**Bronze 20%**, **Silver 50%**, **Gold 60%**), unlocks discount coupons, protects streaks with **Streak Freezes**, and saves progress to `data/streakforge_data.txt`.
+**Glow up your habits.** A C++ gamified habit tracker. Build daily, weekly and smart habits, earn points and streaks, protect a streak with a freeze (1 per 7 days), and unlock coupons with Bronze, Silver and Gold badges.
 
-This project is made for the **Object-Oriented Programming Lab**, **BSE-0 (Special)**, **Bahria University H-11 Campus, Islamabad**, **Fall 2026**.
+Object-Oriented Programming Lab, BSE-2 (Special), Bahria University H11 Campus Islamabad, Fall 2026.
 
 ## Team
-1. **Rabbia Zulfiqar** (`09-131252-070`)
-2. **Mahad Saeed** (`09-131252-050`)
+1. Rabbia Zulfiqar (09-131252-070)
+2. Mahad Saeed (09-131252-050)
 
-## Features (14 Options)
-1. **Add Daily Habit** (10 points per streak day)
-2. **Add Weekly Habit** (50 points per streak day)
-3. **Add Smart Habit** (10 points/day + reminder support + **+20 bonus** at 7+ day streak)
-4. **See All Habits** (view type, category, streak, points, badge, and reminder)
-5. **Mark Habit Done** (increments streak & points; unlocks coupon on new badge level)
-6. **Freeze Check** (view remaining freezes—starts with 2—and 7-day cooldown status)
-7. **Search Habits** (search by habit name or minimum streak)
-8. **Delete Habit** (removes habit and frees heap memory)
-9. **Weekly Rank Report** (ranks habits by points using overloaded `<`, template `getMax`, and friend `showWeeklyRankReport`)
-10. **My Coupons** (view earned coupon codes, stores, discounts, copy code in GUI, and next-badge hints)
-11. **Habits by Category** (groups and counts habits per category using `std::map`)
-12. **Reminder for Tomorrow** (sets pending reminder text for a Smart habit to go live next day)
-13. **Next Day** (advances day, activates pending reminders, and handles missed habits via Freeze or streak reset)
-14. **Save & Exit** (shows summary/recap and saves state to `data/streakforge_data.txt`)
+## Architecture (4 layers)
+```
+src/
+├── main.cpp                     entry point only
+├── ui/                          PRESENTATION LAYER
+│   ├── ConsoleUI.h              menu, header, notifications, input, recap
+│   └── Motivation.h             quotes per category
+├── services/                    CONTROLLER LAYER
+│   ├── HabitTracker.h           central coordinator: habits, coupons, user, days, freezes,
+│   │                            reminders, search, weekly rank report (friend function)
+│   └── RewardService.h          decides and creates coupons, shows progress to next badge
+├── models/                      DOMAIN LAYER (OOP objects)
+│   ├── Habit.h                  abstract Habit, Reminder, DailyHabit, WeeklyHabit, SmartHabit
+│   ├── Coupon.h                 coupon with static counter
+│   ├── User.h                   name, freezes, favorite reward category
+│   └── Badge.h                  badge thresholds and discounts
+├── storage/                     PERSISTENCE LAYER
+│   └── FileStorage.h            save and load streakforge_data.txt (| separated)
+└── common/
+    └── Utils.h                  getMax template, line splitting
+data/
+└── streakforge_data.txt         your saved progress (starts empty)
+```
+Flow: `main` → `ConsoleUI` → `HabitTracker` → `models`. `FileStorage` reads and writes the `HabitTracker` data.
 
-## How Days & Streak Freeze Work
-- Moving to **Next Day** increments the day counter and applies pending reminders for Smart habits.
-- Habits missed on the previous day are listed so you can either **use a Streak Freeze** (keeps the streak; **1 freeze allowed per 7 days**, starting with **2 freezes**) or **let the streak drop to 0**.
-- If no freeze is available or none is left, the streak resets to `0`.
+## OOP concepts
+Classes and objects, encapsulation (private/protected + getters/setters with `this->`), abstraction (abstract `Habit`), constructors and destructors (`HabitTracker` frees all habits and coupons), dynamic memory (`new`/`delete` for `Habit*` and `Coupon*`), function overloading (`addHabit` ×2, `searchBy...`), function overriding (`calculatePoints`, `typeName`), runtime polymorphism, static members (`Habit::totalHabits`, `Coupon::getTotalCoupons`), friend function (`showWeeklyRankReport`), operator overloading (`<`, `+`, `<<`), single inheritance (Daily, Weekly), multiple inheritance (Smart: Habit + Reminder), exception handling (empty names, wrong input, freeze rules, file errors), file handling, templates (`getMax`), STL (`vector`, `map`, `sort`).
 
-## How to Run
-- Right-click the project folder and open/run it in **Visual Studio**.
-- Keep the project folder structure intact so `data/streakforge_data.txt` reads and saves properly[cite: 3, 4].
+## Compile and run
+```
+g++ -std=c++17 src/main.cpp -o streakforge.exe
+streakforge.exe
+```
+Visual Studio: create an Empty Project, add `src/main.cpp` only, set C++17, and set Working Directory to the StreakForge folder. Then press Ctrl + F5.
 
 ## Status
-1. Proposal submitted — **Done**
-2. Habit hierarchy, polymorphism, operator overloading, template & STL — **Done**
-3. `HabitTracker`, `RewardService`, `FileStorage` & exception handling — **Done**
-4. Coupon system, Streak Freeze, Console UI & raylib GUI — **Done**
-5. Testing, final report & presentation — **Done**
+1. Proposal submitted : done
+2. Models, controller, storage and UI: done
+3. Coupons, freeze limit, reminders and recap: done
+4. Testing and final report: done
