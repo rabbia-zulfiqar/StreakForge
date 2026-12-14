@@ -1,46 +1,41 @@
 # StreakForge
 
-StreakForge is a simple console application written in C++. It tracks daily and weekly habits (such as prayer, gym or coding). The more days in a row you do a habit, the more points and streak you earn. Good consistency also unlocks discount coupons.
+StreakForge is a gamified habit-tracking application written in C++ featuring both a **Console UI** (`ConsoleUI`) and a **2D raylib GUI** (`GuiApp`). It tracks **Daily**, **Weekly**, and **Smart** habits (such as prayer, gym or coding), awards points and streak badges (**Bronze 20%**, **Silver 50%**, **Gold 60%**), unlocks discount coupons, protects streaks with **Streak Freezes**, and saves progress to `data/streakforge_data.txt`.
 
-This project is made for the Object-Oriented Programming Lab, BSE-0 (Special), Bahria University H11 Campus Islamabad, Fall 2026.
+This project is made for the **Object-Oriented Programming Lab**, **BSE-0 (Special)**, **Bahria University H-11 Campus, Islamabad**, **Fall 2026**.
 
 ## Team
-1. Rabbia Zulfiqar (09-131252-070)
-2. Mahad Saeed (09-131252-050)
+1. **Rabbia Zulfiqar** (`09-131252-070`)
+2. **Mahad Saeed** (`09-131252-050`)
 
-## Features
-1. Add Daily, Weekly and Smart habits (Smart habits have a reminder message)
-2. View, search and delete habits
-3. Mark a habit as done for today. Streak and points increase.
-4. Streak Freeze: when a day is missed, the user chooses whether to use one freeze to keep the streak. Each user starts with 2 freezes. If no freeze is used or none is left, the streak becomes 0.
-5. Weekly Rank Report: habits ranked by points, with Bronze, Silver or Gold badges
-6. Reward coupons: one coupon for each new badge level (Bronze 20%, Silver 50%, Gold 60%)
-7. Habit count per category
-8. Saves all data to a file, so records remain after the program is closed
+## Features (14 Options)
+1. **Add Daily Habit** (10 points per streak day)
+2. **Add Weekly Habit** (50 points per streak day)
+3. **Add Smart Habit** (10 points/day + reminder support + **+20 bonus** at 7+ day streak)
+4. **See All Habits** (view type, category, streak, points, badge, and reminder)
+5. **Mark Habit Done** (increments streak & points; unlocks coupon on new badge level)
+6. **Freeze Check** (view remaining freezes—starts with 2—and 7-day cooldown status)
+7. **Search Habits** (search by habit name or minimum streak)
+8. **Delete Habit** (removes habit and frees heap memory)
+9. **Weekly Rank Report** (ranks habits by points using overloaded `<`, template `getMax`, and friend `showWeeklyRankReport`)
+10. **My Coupons** (view earned coupon codes, stores, discounts, copy code in GUI, and next-badge hints)
+11. **Habits by Category** (groups and counts habits per category using `std::map`)
+12. **Reminder for Tomorrow** (sets pending reminder text for a Smart habit to go live next day)
+13. **Next Day** (advances day, activates pending reminders, and handles missed habits via Freeze or streak reset)
+14. **Save & Exit** (shows summary/recap and saves state to `data/streakforge_data.txt`)
 
-## How days work
-Use option "Next day" to move to the next day. The program lists the habits that were not done the day before. For each one, choose 1 to use a Streak Freeze, or 2 to let the streak break. If no freeze is left, the streak becomes 0.
+## How Days & Streak Freeze Work
+- Moving to **Next Day** increments the day counter and applies pending reminders for Smart habits.
+- Habits missed on the previous day are listed so you can either **use a Streak Freeze** (keeps the streak; **1 freeze allowed per 7 days**, starting with **2 freezes**) or **let the streak drop to 0**.
+- If no freeze is available or none is left, the streak resets to `0`.
 
-## Project structure
-1. `src` folder: source code files (.h and .cpp)
-2. `data` folder: data file (streakforge_data.txt)
-3. `docs` folder: project proposal PDF and class diagram
-4. `README.md`: this file
-5. `.gitignore`: files that GitHub should not upload
-
-## How to compile and run
-1. Install a C++ compiler (g++ version 11 or newer).
-2. Open the project folder in a terminal and run:
-   `g++ -std=c++17 src/*.cpp -o streakforge`
-3. Start the program with:
-   `./streakforge`
-   (On Windows: `streakforge.exe`)
-
-The program reads and writes `data/streakforge_data.txt`, so run it from the StreakForge folder.
+## How to Run
+- Right-click the project folder and open/run it in **Visual Studio**.
+- Keep the project folder structure intact so `data/streakforge_data.txt` reads and saves properly[cite: 3, 4].
 
 ## Status
-1. Proposal submitted
-2. Habit classes (inheritance, polymorphism, operator overloading, template): done
-3. HabitTracker, menu, file handling and exception handling: done
-4. Coupon system and Streak Freeze: done
-5. Testing and final report: in progress
+1. Proposal submitted — **Done**
+2. Habit hierarchy, polymorphism, operator overloading, template & STL — **Done**
+3. `HabitTracker`, `RewardService`, `FileStorage` & exception handling — **Done**
+4. Coupon system, Streak Freeze, Console UI & raylib GUI — **Done**
+5. Testing, final report & presentation — **Done**
